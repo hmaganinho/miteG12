@@ -1,0 +1,1328 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #F3E9D7;
+    --caramel: #B08968;
+    --mocha: #7A553A;
+    --cappuccino: #D6BFA6;
+    --espresso: #3B2A22;
+    --white: #FDFAF6;
+    --text-dark: #2C1F16;
+    --text-mid: #7A553A;
+    --text-light: #B08968;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--espresso);
+    font-weight: 300;
+  }
+
+  .display-font { font-family: 'Cormorant Garamond', serif; }
+
+  /* NAV */
+  .nav {
+    background: var(--espresso);
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 3px;
+  }
+  .nav-logo span { color: var(--caramel); }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cappuccino);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-cta {
+    background: var(--caramel);
+    color: var(--cream);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--mocha); }
+
+  /* PAGE SECTIONS */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* NAV TABS */
+  .page-nav {
+    display: flex;
+    background: var(--espresso);
+    padding: 0 40px;
+    gap: 4px;
+    overflow-x: auto;
+    border-top: 1px solid rgba(176,137,104,0.3);
+  }
+  .page-tab {
+    padding: 10px 16px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--cappuccino);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  .page-tab.active, .page-tab:hover {
+    color: var(--caramel);
+    border-bottom-color: var(--caramel);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--espresso) 0%, #5C3D2A 50%, var(--mocha) 100%);
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    right: -100px;
+    top: -100px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 1px solid rgba(176,137,104,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    border: 1px solid rgba(176,137,104,0.1);
+  }
+  .hero-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    border: 1px solid rgba(176,137,104,0.4);
+    padding: 6px 16px;
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--caramel);
+  }
+  .hero-subtitle {
+    color: var(--cappuccino);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-weight: 300;
+    max-width: 380px;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--caramel);
+    color: var(--cream);
+    border: none;
+    padding: 14px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--mocha); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cappuccino);
+    border: 1px solid rgba(176,137,104,0.5);
+    padding: 14px 28px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 400;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--caramel); color: var(--caramel); }
+
+  .hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+  .hero-portrait {
+    width: 320px;
+    height: 400px;
+    background: linear-gradient(160deg, var(--cappuccino) 0%, var(--mocha) 100%);
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .hero-portrait-inner {
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(243,233,215,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .portrait-icon { font-size: 64px; opacity: 0.6; }
+  .portrait-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--cream);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .hero-floating-badge {
+    position: absolute;
+    bottom: 20px;
+    left: -20px;
+    background: var(--cream);
+    padding: 16px 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(59,42,34,0.2);
+  }
+  .hfb-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1;
+  }
+  .hfb-text { font-size: 11px; color: var(--mocha); line-height: 1.5; letter-spacing: 0.5px; }
+
+  /* TRUST STRIP */
+  .trust-strip {
+    background: var(--cappuccino);
+    padding: 32px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .trust-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--mocha);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .trust-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--espresso);
+    line-height: 1;
+  }
+  .trust-label { font-size: 11px; color: var(--mocha); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* SECTION COMMON */
+  .section { padding: 80px 60px; }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--espresso);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-title em { font-style: italic; color: var(--caramel); }
+  .section-desc { font-size: 14px; color: var(--mocha); line-height: 1.8; max-width: 520px; }
+  .divider { width: 60px; height: 1px; background: var(--caramel); margin: 20px 0; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 36px 28px;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+    cursor: pointer;
+  }
+  .service-card:hover { border-bottom-color: var(--caramel); }
+  .service-icon { font-size: 28px; margin-bottom: 20px; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--espresso);
+    margin-bottom: 12px;
+    font-weight: 400;
+  }
+  .service-desc { font-size: 13px; color: var(--mocha); line-height: 1.7; margin-bottom: 20px; }
+  .service-price { font-size: 11px; color: var(--caramel); letter-spacing: 1px; }
+  .service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    cursor: pointer;
+    margin-top: 20px;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .service-link:hover { border-bottom-color: var(--caramel); }
+
+  /* GALLERY */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .gallery-item {
+    background: linear-gradient(135deg, var(--cappuccino), var(--mocha));
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-item:first-child { grid-row: 1 / 3; }
+  .gallery-label {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(59,42,34,0.8);
+    color: var(--cream);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+  }
+  .gallery-tag {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials-bg { background: var(--espresso); }
+  .testimonials-bg .section-title { color: var(--cream); }
+  .testimonials-bg .section-desc { color: var(--cappuccino); }
+  .testimonials-bg .section-label { color: var(--caramel); }
+  .testimonials-bg .divider { background: var(--caramel); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .testimonial-card {
+    background: rgba(243,233,215,0.06);
+    border: 1px solid rgba(176,137,104,0.2);
+    padding: 32px;
+  }
+  .stars { color: var(--caramel); font-size: 13px; letter-spacing: 3px; margin-bottom: 20px; }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .testimonial-author { font-size: 12px; color: var(--caramel); letter-spacing: 1px; }
+
+  /* CTA SECTION */
+  .cta-section {
+    background: var(--cream);
+    text-align: center;
+    padding: 100px 60px;
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: var(--caramel);
+    opacity: 0.4;
+  }
+
+  /* SERVICES PAGE */
+  .services-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .service-detail-card {
+    background: var(--white);
+    padding: 40px;
+    border-left: 3px solid var(--caramel);
+  }
+  .service-detail-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--espresso);
+    margin-bottom: 8px;
+    font-weight: 300;
+  }
+  .service-detail-sub { font-size: 11px; color: var(--caramel); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px; }
+  .service-detail-desc { font-size: 13px; color: var(--mocha); line-height: 1.8; margin-bottom: 24px; }
+  .service-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .meta-item { background: var(--cream); padding: 14px; }
+  .meta-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--caramel); margin-bottom: 4px; }
+  .meta-value { font-size: 13px; color: var(--espresso); font-weight: 400; }
+  .care-list { list-style: none; }
+  .care-list li { font-size: 13px; color: var(--mocha); padding: 6px 0; border-bottom: 1px solid rgba(176,137,104,0.15); }
+  .care-list li::before { content: '—  '; color: var(--caramel); }
+
+  /* GALLERY PAGE */
+  .gallery-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 8px 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: 1px solid rgba(176,137,104,0.4);
+    background: transparent;
+    color: var(--mocha);
+    font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--caramel);
+    color: var(--cream);
+    border-color: var(--caramel);
+  }
+  .gallery-full-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gallery-full-item {
+    aspect-ratio: 3/4;
+    background: linear-gradient(160deg, var(--cappuccino) 0%, var(--mocha) 100%);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(59,42,34,0);
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    transition: background 0.3s;
+  }
+  .gallery-full-item:hover .gallery-overlay { background: rgba(59,42,34,0.6); }
+  .gallery-before-after {
+    display: flex;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+  }
+  .gallery-half {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(243,233,215,0.5);
+  }
+  .gallery-half.before { background: linear-gradient(135deg, #8C7057, #6B4D32); }
+  .gallery-half.after { background: linear-gradient(135deg, var(--caramel), var(--mocha)); }
+
+  /* ABOUT PAGE */
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 80px 60px;
+    background: var(--white);
+  }
+  .about-portrait {
+    background: linear-gradient(160deg, var(--cappuccino), var(--mocha));
+    height: 500px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .about-portrait-icon { font-size: 80px; opacity: 0.5; }
+  .about-portrait-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+  .cert-item {
+    background: var(--cream);
+    padding: 20px;
+    border-left: 2px solid var(--caramel);
+  }
+  .cert-icon { font-size: 18px; margin-bottom: 8px; }
+  .cert-name { font-size: 12px; color: var(--espresso); font-weight: 400; margin-bottom: 4px; }
+  .cert-detail { font-size: 11px; color: var(--mocha); }
+  .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 40px; }
+  .value-item { text-align: center; padding: 32px 20px; background: var(--cream); }
+  .value-icon { font-size: 28px; margin-bottom: 16px; }
+  .value-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--espresso);
+    margin-bottom: 8px;
+  }
+  .value-desc { font-size: 12px; color: var(--mocha); line-height: 1.6; }
+
+  /* FAQ PAGE */
+  .faq-list { max-width: 720px; margin-top: 48px; }
+  .faq-item { border-bottom: 1px solid rgba(176,137,104,0.25); }
+  .faq-question {
+    padding: 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--espresso);
+    font-weight: 400;
+  }
+  .faq-question:hover { color: var(--caramel); }
+  .faq-toggle { font-size: 18px; color: var(--caramel); font-weight: 300; }
+  .faq-answer {
+    font-size: 13px;
+    color: var(--mocha);
+    line-height: 1.8;
+    padding-bottom: 20px;
+    display: none;
+  }
+  .faq-answer.open { display: block; }
+
+  /* CONTACTS PAGE */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    padding: 80px 60px;
+    background: var(--white);
+  }
+  .contact-block { margin-bottom: 32px; }
+  .contact-block-label {
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--caramel);
+    margin-bottom: 12px;
+  }
+  .contact-block-value { font-size: 15px; color: var(--espresso); line-height: 1.8; }
+  .contact-block-value a { color: var(--caramel); text-decoration: none; }
+  .map-placeholder {
+    background: var(--cream);
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px dashed rgba(176,137,104,0.4);
+    margin-top: 24px;
+  }
+  .map-icon { font-size: 32px; opacity: 0.5; }
+  .map-text { font-size: 12px; color: var(--mocha); letter-spacing: 1px; }
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hour-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(176,137,104,0.15);
+    font-size: 13px;
+  }
+  .hour-day { color: var(--mocha); }
+  .hour-time { color: var(--espresso); font-weight: 400; }
+  .payment-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .payment-badge {
+    background: var(--cream);
+    border: 1px solid rgba(176,137,104,0.3);
+    padding: 8px 14px;
+    font-size: 11px;
+    color: var(--mocha);
+    letter-spacing: 0.5px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: var(--espresso);
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    color: var(--cream);
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-name span { color: var(--caramel); }
+  .footer-brand-desc { font-size: 13px; color: var(--cappuccino); line-height: 1.8; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 12px; }
+  .social-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(176,137,104,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--caramel); }
+  .footer-col-title { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--caramel); margin-bottom: 20px; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 10px; }
+  .footer-links a { font-size: 13px; color: var(--cappuccino); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--cream); }
+  .footer-bottom {
+    background: var(--text-dark);
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-bottom-text { font-size: 11px; color: rgba(176,137,104,0.6); letter-spacing: 0.5px; }
+  .footer-legal { display: flex; gap: 20px; }
+  .footer-legal a { font-size: 11px; color: rgba(176,137,104,0.6); text-decoration: none; }
+  .footer-legal a:hover { color: var(--caramel); }
+
+  /* MOBILE HINT */
+  .mobile-hint {
+    background: rgba(176,137,104,0.1);
+    border: 1px solid rgba(176,137,104,0.3);
+    padding: 12px 20px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--mocha);
+    letter-spacing: 1px;
+  }
+
+  .page-header {
+    background: linear-gradient(135deg, var(--espresso), var(--mocha));
+    padding: 60px;
+    text-align: center;
+  }
+  .page-header .section-label { text-align: center; }
+  .page-header .section-title { color: var(--cream); text-align: center; }
+  .page-header .divider { margin: 16px auto; }
+</style>
+
+<h2 class="sr-only">MiTé – Protótipo website de micropigmentação e estética facial em Porto, Maia</h2>
+
+<div class="mobile-hint">Protótipo web interativo — Navega entre as páginas abaixo</div>
+
+<nav class="nav">
+  <div class="nav-logo">Mi<span>Té</span></div>
+  <ul class="nav-links">
+    <li><a href="#" onclick="return false">Início</a></li>
+    <li><a href="#" onclick="return false">Sobre</a></li>
+    <li><a href="#" onclick="return false">Serviços</a></li>
+    <li><a href="#" onclick="return false">Galeria</a></li>
+    <li><a href="#" onclick="return false">FAQ</a></li>
+    <li><a href="#" onclick="return false">Contactos</a></li>
+  </ul>
+  <button class="nav-cta">Marcar Consulta</button>
+</nav>
+
+<div class="page-nav">
+  <button class="page-tab active" onclick="showPage('home')">Homepage</button>
+  <button class="page-tab" onclick="showPage('services')">Serviços</button>
+  <button class="page-tab" onclick="showPage('gallery')">Galeria</button>
+  <button class="page-tab" onclick="showPage('about')">Sobre</button>
+  <button class="page-tab" onclick="showPage('faq')">FAQ</button>
+  <button class="page-tab" onclick="showPage('contact')">Contactos</button>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+
+  <section class="hero">
+    <div>
+      <div class="hero-badge">Micropigmentação & Estética Facial · Maia, Porto</div>
+      <h1 class="hero-title">A tua beleza<br>natural, <em>realçada</em><br>com arte.</h1>
+      <p class="hero-subtitle">Técnicas semipermanentes de precisão para sobrancelhas, lábios e pestanas. Resultados naturais que duram — porque cada rosto conta uma história única.</p>
+      <div class="hero-btns">
+        <button class="btn-primary">Marcar Consulta</button>
+        <button class="btn-outline">&#9993; Falar no WhatsApp</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-portrait">
+        <div class="hero-portrait-inner">
+          <div class="portrait-icon">✦</div>
+          <div class="portrait-label">Estética Facial</div>
+        </div>
+      </div>
+      <div class="hero-floating-badge">
+        <div class="hfb-number">500+</div>
+        <div class="hfb-text">clientes<br>transformadas</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="trust-item">
+      <div class="trust-icon">✦</div>
+      <div>
+        <div class="trust-number">8+</div>
+        <div class="trust-label">Anos de Experiência</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">◉</div>
+      <div>
+        <div class="trust-number">500+</div>
+        <div class="trust-label">Clientes Satisfeitas</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">❖</div>
+      <div>
+        <div class="trust-number">15+</div>
+        <div class="trust-label">Certificações Internacionais</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--cream)">
+    <div class="section-label">O Que Oferecemos</div>
+    <h2 class="section-title">Serviços de<br><em>excelência</em></h2>
+    <div class="divider"></div>
+    <p class="section-desc">Cada tratamento é pensado para realçar a tua beleza natural, com técnicas personalizadas e materiais de alta qualidade.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">◈</div>
+        <div class="service-name">Micropigmentação de Sobrancelhas</div>
+        <p class="service-desc">Técnicas como Hairstrokes, Ombre, Powder e Combinada para sobrancelhas naturais, definidas ou preenchidas.</p>
+        <div class="service-price">A partir de 180€ · 2h</div>
+        <div class="service-link">Saber Mais →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◇</div>
+        <div class="service-name">Micropigmentação de Lábios</div>
+        <p class="service-desc">Contorno, blush e efeito aquarela para lábios com cor e definição natural durante anos.</p>
+        <div class="service-price">A partir de 200€ · 2h30</div>
+        <div class="service-link">Saber Mais →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✧</div>
+        <div class="service-name">Lifting & Laminação de Pestanas</div>
+        <p class="service-desc">Levantamento e curvatura permanente das pestanas naturais, com ou sem tinta. Olhar aberto sem esforço.</p>
+        <div class="service-price">A partir de 60€ · 1h</div>
+        <div class="service-link">Saber Mais →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✦</div>
+        <div class="service-name">Recuperação de Sobrancelhas</div>
+        <p class="service-desc">Protocolo intensivo para estimular o crescimento e corrigir sobrancelhas com falhas ou afinadas.</p>
+        <div class="service-price">Consulta incluída</div>
+        <div class="service-link">Saber Mais →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⬡</div>
+        <div class="service-name">Estética Facial & Tratamentos</div>
+        <p class="service-desc">Limpezas de pele profundas, hidratação, protocolos de rosto adaptados ao teu tipo de pele.</p>
+        <div class="service-price">A partir de 45€</div>
+        <div class="service-link">Saber Mais →</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">◻</div>
+        <div class="service-name">Consulta de Diagnóstico</div>
+        <p class="service-desc">Avaliação personalizada do rosto, tom de pele e objetivos para recomendar o tratamento ideal.</p>
+        <div class="service-price">Gratuita com marcação</div>
+        <div class="service-link">Marcar →</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background: var(--white); padding-top: 40px;">
+    <div class="section-label">Resultados Reais</div>
+    <h2 class="section-title">Antes & <em>Depois</em></h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-before-after">
+          <div class="gallery-half before">Antes</div>
+          <div class="gallery-half after">Depois</div>
+        </div>
+        <div class="gallery-label">Sobrancelhas Hairstrokes</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-before-after">
+          <div class="gallery-half before">Antes</div>
+          <div class="gallery-half after">Depois</div>
+        </div>
+        <div class="gallery-label">Lábios Blush</div>
+        <div class="gallery-tag">Recente</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-before-after">
+          <div class="gallery-half before">Antes</div>
+          <div class="gallery-half after">Depois</div>
+        </div>
+        <div class="gallery-label">Lifting Pestanas</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-before-after">
+          <div class="gallery-half before">Antes</div>
+          <div class="gallery-half after">Depois</div>
+        </div>
+        <div class="gallery-label">Sobrancelhas Ombre</div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-before-after">
+          <div class="gallery-half before">Antes</div>
+          <div class="gallery-half after">Depois</div>
+        </div>
+        <div class="gallery-label">Microblading</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section testimonials-bg">
+    <div class="section-label">O Que Dizem</div>
+    <h2 class="section-title">Testemunhos<br>das nossas <em>clientes</em></h2>
+    <div class="divider"></div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Finalmente tenho as sobrancelhas que sempre quis. O resultado é tão natural que ninguém acredita que são micropigmentadas."</p>
+        <div class="testimonial-author">— Ana Sofia M. · Sobrancelhas Hairstrokes</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"O lifting de pestanas mudou completamente a minha manhã. Acordo já com os olhos abertos e definidos. Recomendo a todas!"</p>
+        <div class="testimonial-author">— Catarina F. · Lifting de Pestanas</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"O atendimento foi cuidado do início ao fim. A micropigmentação dos lábios ficou exatamente como eu queria — subtil e feminino."</p>
+        <div class="testimonial-author">— Margarida R. · Lábios Blush</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="section-label" style="text-align:center">Começar a Transformação</div>
+    <h2 class="section-title" style="text-align:center; max-width:600px; margin:0 auto 16px">Mereces sentir-te<br>bem na tua <em>própria pele</em></h2>
+    <div class="divider" style="margin:20px auto"></div>
+    <p class="section-desc" style="text-align:center; margin:0 auto 40px; color:var(--mocha)">Agenda a tua consulta gratuita e descobre qual o tratamento ideal para ti. Estamos na Maia, Porto — a poucos minutos de ti.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap">
+      <button class="btn-primary">Marcar Consulta Gratuita</button>
+      <button class="btn-outline" style="border-color:var(--caramel); color:var(--mocha)">&#9993; WhatsApp</button>
+    </div>
+  </section>
+
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="page-services" class="page">
+  <div class="page-header">
+    <div class="section-label">O Que Oferecemos</div>
+    <h1 class="section-title">Serviços & <em>Tratamentos</em></h1>
+    <div class="divider"></div>
+  </div>
+  <div class="section" style="background:var(--cream)">
+    <div class="services-detail-grid">
+      <div class="service-detail-card">
+        <div class="service-detail-name">Microblading / Hairstrokes</div>
+        <div class="service-detail-sub">Micropigmentação · Sobrancelhas</div>
+        <p class="service-detail-desc">Técnica manual que cria fios de cabelo individuais com lâmina ultra-fina. Ideal para quem quer um resultado hiperrealista e natural, com sobrancelhas que parecem totalmente naturais.</p>
+        <div class="service-meta">
+          <div class="meta-item"><div class="meta-label">Duração</div><div class="meta-value">1,5 a 2 horas</div></div>
+          <div class="meta-item"><div class="meta-label">Durabilidade</div><div class="meta-value">12 a 18 meses</div></div>
+          <div class="meta-item"><div class="meta-label">Retoque</div><div class="meta-value">Incluído (6 semanas)</div></div>
+          <div class="meta-item"><div class="meta-label">Preço</div><div class="meta-value">180€ – 220€</div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);margin-bottom:8px">Cuidados Pós-Tratamento</div>
+          <ul class="care-list">
+            <li>Não molhar as sobrancelhas 7 dias</li>
+            <li>Evitar sol direto e piscinas</li>
+            <li>Aplicar pomada cicatrizante fornecida</li>
+            <li>Não esfregar nem arrancar crostas</li>
+          </ul>
+        </div>
+        <button class="btn-primary">Marcar Este Serviço</button>
+      </div>
+      <div class="service-detail-card">
+        <div class="service-detail-name">Ombre / Powder Brows</div>
+        <div class="service-detail-sub">Micropigmentação · Sobrancelhas</div>
+        <p class="service-detail-desc">Efeito sombreado com transição suave da raiz para as pontas. Técnica digital que imita o efeito de maquilhagem. Mais duradoura que o microblading e ideal para peles oleosas.</p>
+        <div class="service-meta">
+          <div class="meta-item"><div class="meta-label">Duração</div><div class="meta-value">2 a 2,5 horas</div></div>
+          <div class="meta-item"><div class="meta-label">Durabilidade</div><div class="meta-value">18 a 24 meses</div></div>
+          <div class="meta-item"><div class="meta-label">Retoque</div><div class="meta-value">Incluído (6 semanas)</div></div>
+          <div class="meta-item"><div class="meta-label">Preço</div><div class="meta-value">200€ – 240€</div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);margin-bottom:8px">Indicações</div>
+          <ul class="care-list">
+            <li>Peles oleosas ou mistas</li>
+            <li>Sobrancelhas com falhas</li>
+            <li>Quem prefere maquilhagem definida</li>
+            <li>Maior durabilidade desejada</li>
+          </ul>
+        </div>
+        <button class="btn-primary">Marcar Este Serviço</button>
+      </div>
+      <div class="service-detail-card">
+        <div class="service-detail-name">Micropigmentação de Lábios</div>
+        <div class="service-detail-sub">Micropigmentação · Lábios</div>
+        <p class="service-detail-desc">Técnicas de contorno, blush tone e aquarela para lábios com cor natural e definição permanente. Corrige assimetrias, aumenta o volume visual e elimina o batom do dia a dia.</p>
+        <div class="service-meta">
+          <div class="meta-item"><div class="meta-label">Duração</div><div class="meta-value">2 a 2,5 horas</div></div>
+          <div class="meta-item"><div class="meta-label">Durabilidade</div><div class="meta-value">2 a 3 anos</div></div>
+          <div class="meta-item"><div class="meta-label">Retoque</div><div class="meta-value">Incluído (8 semanas)</div></div>
+          <div class="meta-item"><div class="meta-label">Preço</div><div class="meta-value">200€ – 260€</div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);margin-bottom:8px">Cuidados Antes</div>
+          <ul class="care-list">
+            <li>Não tomar vitamina C 3 dias antes</li>
+            <li>Evitar alcool 24h antes</li>
+            <li>Hidratação diária dos lábios na semana anterior</li>
+          </ul>
+        </div>
+        <button class="btn-primary">Marcar Este Serviço</button>
+      </div>
+      <div class="service-detail-card">
+        <div class="service-detail-name">Lifting & Laminação de Pestanas</div>
+        <div class="service-detail-sub">Tratamento Semipermanente · Pestanas</div>
+        <p class="service-detail-desc">Levantamento duradouro das pestanas naturais com curvatura personalizada. Com ou sem tinta, realça o olhar sem pestanas postiças ou rímmel diário. Resultados visíveis imediatamente.</p>
+        <div class="service-meta">
+          <div class="meta-item"><div class="meta-label">Duração</div><div class="meta-value">45 min – 1 hora</div></div>
+          <div class="meta-item"><div class="meta-label">Durabilidade</div><div class="meta-value">6 a 8 semanas</div></div>
+          <div class="meta-item"><div class="meta-label">Retoque</div><div class="meta-value">Opcional</div></div>
+          <div class="meta-item"><div class="meta-label">Preço</div><div class="meta-value">60€ – 80€</div></div>
+        </div>
+        <div style="margin-bottom:16px">
+          <div style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--caramel);margin-bottom:8px">Benefícios</div>
+          <ul class="care-list">
+            <li>Olhar aberto e luminoso</li>
+            <li>Sem maquilhagem diária</li>
+            <li>Seguro para lentes de contacto</li>
+            <li>Pestanas com volume aparente</li>
+          </ul>
+        </div>
+        <button class="btn-primary">Marcar Este Serviço</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="page-gallery" class="page">
+  <div class="page-header">
+    <div class="section-label">Trabalhos Realizados</div>
+    <h1 class="section-title">Galeria de <em>Resultados</em></h1>
+    <div class="divider"></div>
+  </div>
+  <div class="section" style="background:var(--cream)">
+    <div class="gallery-filters">
+      <button class="filter-btn active">Todos</button>
+      <button class="filter-btn">Sobrancelhas</button>
+      <button class="filter-btn">Lábios</button>
+      <button class="filter-btn">Pestanas</button>
+      <button class="filter-btn">Antes & Depois</button>
+    </div>
+    <div class="gallery-full-grid">
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#C4A882,#7A553A)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Hairstrokes</span></div>
+      </div>
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#B8926A,#6B4030)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Ombre Brows</span></div>
+      </div>
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#D4A898,#8C5048)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Lábios Blush</span></div>
+      </div>
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#C9B594,#82603A)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Lifting Pestanas</span></div>
+      </div>
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#B09878,#6A4828)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Laminação Sobrancelhas</span></div>
+      </div>
+      <div class="gallery-full-item" style="background:linear-gradient(160deg,#DEC0A0,#9A6840)">
+        <div class="gallery-before-after"><div class="gallery-half before" style="font-size:9px;letter-spacing:1px">ANTES</div><div class="gallery-half after" style="font-size:9px;letter-spacing:1px">DEPOIS</div></div>
+        <div class="gallery-overlay"><span style="font-size:10px;letter-spacing:2px;color:var(--cream);text-transform:uppercase">Powder Brows</span></div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:40px; padding:32px; background:var(--white); border:1px dashed rgba(176,137,104,0.4)">
+      <div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--caramel);margin-bottom:12px">Vídeo Demonstração</div>
+      <div style="font-size:28px;opacity:0.4;margin-bottom:12px">▶</div>
+      <div style="font-size:13px;color:var(--mocha)">Área para integração de vídeo (YouTube / Instagram Reel)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <div class="about-portrait">
+      <div class="about-portrait-icon">✦</div>
+      <div class="about-portrait-name">Foto Profissional</div>
+    </div>
+    <div>
+      <div class="section-label">A Especialista</div>
+      <h1 class="section-title">Sobre <em>Mim</em></h1>
+      <div class="divider"></div>
+      <p style="font-size:14px;color:var(--mocha);line-height:1.9;margin-bottom:20px">Sou especialista em micropigmentação e estética facial com mais de 8 anos de experiência. A minha paixão é transformar olhares e devolver a confiança a cada cliente, com resultados naturais e personalizados.</p>
+      <p style="font-size:14px;color:var(--mocha);line-height:1.9;margin-bottom:32px">Na MiTé, cada rosto é único e cada tratamento é pensado ao detalhe. Trabalho com as melhores técnicas internacionais e materiais certificados, num ambiente seguro e acolhedor em plena Maia, Porto.</p>
+      <div class="cert-grid">
+        <div class="cert-item">
+          <div class="cert-icon">◈</div>
+          <div class="cert-name">Certificação Internacional PMU</div>
+          <div class="cert-detail">Micropigmentação Profissional</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">◉</div>
+          <div class="cert-name">Formação Avançada</div>
+          <div class="cert-detail">Hairstrokes & Ombre Brows</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">✦</div>
+          <div class="cert-name">Licença Sanitária</div>
+          <div class="cert-detail">Autorização DGS Portugal</div>
+        </div>
+        <div class="cert-item">
+          <div class="cert-icon">❖</div>
+          <div class="cert-name">Especialista em Cor</div>
+          <div class="cert-detail">Teoria e Aplicação de Pigmentos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section" style="background:var(--cream)">
+    <div class="section-label">O Que Me Guia</div>
+    <h2 class="section-title">Os Meus <em>Valores</em></h2>
+    <div class="divider"></div>
+    <div class="values-grid">
+      <div class="value-item">
+        <div class="value-icon">✦</div>
+        <div class="value-name">Naturalidade</div>
+        <p class="value-desc">Resultados que realçam, sem exageros. O objetivo é parecer que nasceste assim.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">◈</div>
+        <div class="value-name">Segurança</div>
+        <p class="value-desc">Materiais certificados, higiene rigorosa e total cumprimento das normas sanitárias.</p>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">◉</div>
+        <div class="value-name">Personalização</div>
+        <p class="value-desc">Cada tratamento é adaptado ao teu rosto, tom de pele e ao que desejas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ PAGE -->
+<div id="page-faq" class="page">
+  <div class="page-header">
+    <div class="section-label">Tens Dúvidas?</div>
+    <h1 class="section-title">Perguntas <em>Frequentes</em></h1>
+    <div class="divider"></div>
+  </div>
+  <div class="section" style="background:var(--cream)">
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">É doloroso? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">A sensação é semelhante a um leve picadas. Antes de qualquer procedimento é aplicada anestesia tópica para minimizar ao máximo o desconforto. A grande maioria das clientes classifica o processo como muito tolerável.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Quanto tempo dura a micropigmentação? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Depende da técnica e da pele. Hairstrokes duram entre 12–18 meses, Ombre/Powder entre 18–24 meses, e lábios entre 2–3 anos. Fatores como exposição solar, tipo de pele e rotina de cuidados influenciam a durabilidade.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Preciso de retoque? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Sim. Incluímos sempre um retoque de toque (touch-up) entre 6 a 8 semanas após o procedimento inicial — está incluído no preço. Após isso, recomendamos retoques anuais ou conforme a necessidade.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Existem contraindicações? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Sim. Não é indicado para grávidas, pessoas com doenças autoimunes, problemas de coagulação, tratamento com isotretinoína (Roacutan), ou com alergias a pigmentos. Na consulta de diagnóstico analisamos o teu caso com detalhe.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Quais os cuidados após o tratamento? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Nos primeiros 7–10 dias: manter a área seca, aplicar pomada cicatrizante fornecida, evitar sol, piscinas e saunas, e não arrancar crostas. Enviamos um guia completo de cuidados pós-tratamento no dia do serviço.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">O resultado fica igual às fotos? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Cada rosto é único e os resultados variam consoante o tipo de pele, cor natural e objetivos de cada cliente. Na consulta de diagnóstico definimos juntas o resultado pretendido, garantindo expectativas realistas e alinhadas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">Posso fazer micropigmentação se tiver tatuagens? <span class="faq-toggle">+</span></div>
+        <div class="faq-answer">Sim, desde que não haja tatuagens na área a tratar. A micropigmentação usa pigmentos diferentes das tatuagens tradicionais e é aplicada numa camada mais superficial da pele.</div>
+      </div>
+    </div>
+    <div style="margin-top:60px; text-align:center; padding:40px; background:var(--white)">
+      <div class="section-label" style="text-align:center">Ainda com dúvidas?</div>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--espresso);margin:12px 0 20px">Fala diretamente connosco</h3>
+      <button class="btn-primary">&#9993; Enviar Mensagem WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <div class="section-label">Estamos Aqui</div>
+    <h1 class="section-title">Fala <em>Connosco</em></h1>
+    <div class="divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-block">
+        <div class="contact-block-label">Morada</div>
+        <div class="contact-block-value">Rua [Nome da Rua], n.º XX<br>4470-000 Maia, Porto<br>Portugal</div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Contactos</div>
+        <div class="contact-block-value">
+          <a href="#">(+351) 912 345 678</a><br>
+          <a href="#">WhatsApp: (+351) 912 345 678</a><br>
+          <a href="#">geral@mite-beauty.pt</a>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Horário de Funcionamento</div>
+        <div class="hours-grid">
+          <div class="hour-item"><span class="hour-day">Segunda</span><span class="hour-time">10h – 19h</span></div>
+          <div class="hour-item"><span class="hour-day">Terça</span><span class="hour-time">10h – 19h</span></div>
+          <div class="hour-item"><span class="hour-day">Quarta</span><span class="hour-time">10h – 19h</span></div>
+          <div class="hour-item"><span class="hour-day">Quinta</span><span class="hour-time">10h – 19h</span></div>
+          <div class="hour-item"><span class="hour-day">Sexta</span><span class="hour-time">10h – 18h</span></div>
+          <div class="hour-item"><span class="hour-day">Sábado</span><span class="hour-time">09h – 14h</span></div>
+          <div class="hour-item"><span class="hour-day">Domingo</span><span class="hour-time">Fechado</span></div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-block-label">Métodos de Pagamento</div>
+        <div class="payment-grid">
+          <div class="payment-badge">Cartão Débito</div>
+          <div class="payment-badge">Cartão Crédito</div>
+          <div class="payment-badge">Multibanco</div>
+          <div class="payment-badge">Transferência</div>
+          <div class="payment-badge">MBWay</div>
+          <div class="payment-badge">Numerário</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="map-placeholder">
+        <div class="map-icon">◉</div>
+        <div class="map-text">Google Maps integrado aqui</div>
+        <div style="font-size:11px;color:var(--caramel);letter-spacing:1px">Maia, Porto · Portugal</div>
+      </div>
+      <div style="margin-top:32px">
+        <div class="section-label">Marcação Online</div>
+        <p style="font-size:13px;color:var(--mocha);line-height:1.8;margin:12px 0 20px">Reserva a tua consulta de diagnóstico gratuita ou agenda diretamente o teu tratamento.</p>
+        <button class="btn-primary" style="width:100%;margin-bottom:12px">Marcar Consulta</button>
+        <button class="btn-outline" style="width:100%;border-color:var(--caramel);color:var(--mocha)">&#9993; WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand-name">Mi<span>Té</span></div>
+    <p class="footer-brand-desc">Micropigmentação e Estética Facial em plena Maia, Porto. Arte ao serviço da tua beleza natural.</p>
+    <div class="footer-social">
+      <div class="social-btn" style="color:var(--cappuccino);font-size:12px">IG</div>
+      <div class="social-btn" style="color:var(--cappuccino);font-size:12px">FB</div>
+    </div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navegação</div>
+    <ul class="footer-links">
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Serviços</a></li>
+      <li><a href="#">Galeria</a></li>
+      <li><a href="#">Testemunhos</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contactos</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Serviços</div>
+    <ul class="footer-links">
+      <li><a href="#">Microblading</a></li>
+      <li><a href="#">Ombre Brows</a></li>
+      <li><a href="#">Lábios</a></li>
+      <li><a href="#">Lifting Pestanas</a></li>
+      <li><a href="#">Estética Facial</a></li>
+      <li><a href="#">Consulta Grátis</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Informação</div>
+    <ul class="footer-links">
+      <li><a href="#">Política de Privacidade</a></li>
+      <li><a href="#">Termos e Condições</a></li>
+      <li><a href="#">Livro de Reclamações</a></li>
+      <li><a href="#">RGPD</a></li>
+      <li><a href="#">Legislação Sanitária</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <div class="footer-bottom-text">© 2025 MiTé – Micropigmentação & Estética Facial · Maia, Porto · NIF 123456789</div>
+  <div class="footer-legal">
+    <a href="#">Privacidade</a>
+    <a href="#">Termos</a>
+    <a href="#">Reclamações</a>
+  </div>
+</div>
+
+<script>
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.page-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  event.target.classList.add('active');
+  document.querySelector('.nav').scrollIntoView({ behavior: 'smooth' });
+}
+
+function toggleFaq(el) {
+  const ans = el.nextElementSibling;
+  const tog = el.querySelector('.faq-toggle');
+  const isOpen = ans.classList.contains('open');
+  document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+  document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+  if (!isOpen) {
+    ans.classList.add('open');
+    tog.textContent = '−';
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
